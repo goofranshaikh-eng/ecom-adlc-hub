@@ -1,3 +1,19 @@
 Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable.
 Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable.
 Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable.
+I'll implement the PER-410 story from the story file and the repo's code context, starting by reading both.
+The story is limited to the catalog: add `sku` on product lookup and search, and treat a missing or null SKU as an empty string. I'll read the three files it names and apply only those changes.
+The catalog model and both product endpoints need an always-present `sku` string. I'll add the field, map missing or null storage to `""`, and update the catalog tests.
+The catalog now returns `sku` on product lookup and search. A stored SKU is passed through, and a missing or null SKU comes back as `""`.
+
+**AC-1.** `Product` includes `sku`, and both `GET /products/{product_id}` and `GET /products/search` return the stored value.
+
+**AC-2.** `_to_product` reads `doc.get("sku") or ""`, so a missing key, `null`, or empty string becomes `""` and the lookup still succeeds.
+
+Files changed:
+
+- `catalog/models.py` — `sku: str = ""` on `Product`
+- `catalog/routes.py` — SKU mapping in `_to_product`, and the `get_product` description now mentions `sku`
+- `catalog/tests/test_catalog.py` — existing exact-body assertions include `"sku": ""`, plus `test_product_with_sku_is_returned_by_lookup_and_search` (AC-1) and `test_product_without_sku_returns_empty_sku_on_lookup_and_search` (AC-2)
+
+Catalog tests: 8 passed.

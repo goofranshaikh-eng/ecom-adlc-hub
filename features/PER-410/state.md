@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 key: PER-410
-status: escalated
+status: in_development
 current_node: dev
 track: standard
 involved_repos:
@@ -9,7 +9,7 @@ involved_repos:
 depends_on: []
 owner: goos
 lease_until: '2026-12-20T06:16:26.053090+00:00'
-revision: 70
+revision: 76
 hub_sha: null
 ticket_hash: df5e71b819981ef5
 jira_hash: df5e71b819981ef5
@@ -35,16 +35,16 @@ pr_ids:
   hub_plan: '4'
   hub_arch: '5'
   hub: '5'
-waiting_for: dev_failure
+waiting_for: null
 pending_merge_gate: null
 tokens_in: 402762
 tokens_out: 96869
 cost_anthropic_usd: 2.461267
-cursor_tokens_in: 0
-cursor_tokens_out: 0
-cursor_cache_read_tokens: 0
+cursor_tokens_in: 19695
+cursor_tokens_out: 3815
+cursor_cache_read_tokens: 186368
 cursor_cache_write_tokens: 0
-cost_cursor_usd: 0.0
+cost_cursor_usd: 0.155464
 history:
 - node: triage
   note: repo graph picked app
@@ -120,6 +120,19 @@ history:
   note: 'failed 01-app: agent made no code changes (agent status=error: agent exit
     1)'
   at: '2026-12-18T06:16:46.300042+00:00'
+- node: catch_up
+  note: manual commit a97a5cc40faf6e41295afd84ed9317383299c73a
+  at: '2026-12-18T06:24:24.179101+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-18T06:24:26.862478+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.app.commands.test,
+    repos.app.commands.lint'
+  at: '2026-12-18T06:24:26.862574+00:00'
+- node: dev
+  note: done 01-app
+  at: '2026-12-18T06:25:46.121555+00:00'
 ---
 
 # Feature state
