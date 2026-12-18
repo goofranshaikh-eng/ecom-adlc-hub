@@ -93,7 +93,7 @@
       "why": "Loop delivery.",
       "instructions": "",
       "auto": true,
-      "status": "pending",
+      "status": "done",
       "rerun": false
     },
     {
@@ -102,7 +102,7 @@
       "why": "Loop delivery.",
       "instructions": "",
       "auto": true,
-      "status": "pending",
+      "status": "done",
       "rerun": false
     },
     {
@@ -111,7 +111,7 @@
       "why": "Loop delivery.",
       "instructions": "",
       "auto": true,
-      "status": "pending",
+      "status": "done",
       "rerun": false
     },
     {

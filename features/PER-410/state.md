@@ -1,15 +1,15 @@
 ---
 schema_version: 1
 key: PER-410
-status: in_development
-current_node: dev
+status: pr_reviewed
+current_node: pr_review
 track: standard
 involved_repos:
 - app
 depends_on: []
 owner: goos
 lease_until: '2026-12-20T06:16:26.053090+00:00'
-revision: 79
+revision: 83
 hub_sha: null
 ticket_hash: df5e71b819981ef5
 jira_hash: df5e71b819981ef5
@@ -35,11 +35,12 @@ pr_ids:
   hub_plan: '4'
   hub_arch: '5'
   hub: '5'
-waiting_for: null
+  app: '3'
+waiting_for: feature_pr_human
 pending_merge_gate: null
-tokens_in: 402762
-tokens_out: 96869
-cost_anthropic_usd: 2.461267
+tokens_in: 444687
+tokens_out: 97563
+cost_anthropic_usd: 2.558024
 cursor_tokens_in: 154509
 cursor_tokens_out: 40272
 cursor_cache_read_tokens: 2244224
@@ -142,6 +143,24 @@ history:
 - node: dev
   note: done 04-app
   at: '2026-12-18T06:34:04.660677+00:00'
+- node: pre_pr_qa
+  note: report written
+  at: '2026-12-18T06:34:07.669776+00:00'
+- node: open_pr
+  note: push app ok
+  at: '2026-12-18T06:34:14.217236+00:00'
+- node: open_pr
+  note: PRs opened app:3
+  at: '2026-12-18T06:34:14.217265+00:00'
+- node: pr_review
+  note: 'cross-repo check app: 4 contract(s) used by services in this feature only'
+  at: '2026-12-18T06:34:16.797399+00:00'
+- node: pr_review
+  note: diff loaded app chars=30275
+  at: '2026-12-18T06:34:18.934043+00:00'
+- node: pr_review
+  note: awaiting feature_pr_human
+  at: '2026-12-18T06:34:29.696258+00:00'
 ---
 
 # Feature state

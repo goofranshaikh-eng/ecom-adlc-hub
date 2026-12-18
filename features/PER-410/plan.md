@@ -26,9 +26,9 @@ Adding a `sku` to catalog products and carrying it through cart, checkout, the o
 7. [x] **critic (consistency_check)** — Requirements, HLD, breakdown and stories must agree on the contract shape and field name across all services.
    - focus: Check that the `sku` field name, type and empty-value behavior are the same in every service and in the event.
 8. [x] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
-9. [ ] **dev** _(auto)_ — Loop delivery.
-10. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
-11. [ ] **open_pr** _(auto)_ — Loop delivery.
+9. [x] **dev** _(auto)_ — Loop delivery.
+10. [x] **pre_pr_qa** _(auto)_ — Loop delivery.
+11. [x] **open_pr** _(auto)_ — Loop delivery.
 12. [ ] **pr_review** _(auto)_ — Loop delivery.
 13. [ ] **merge** _(auto)_ — Loop delivery.
 

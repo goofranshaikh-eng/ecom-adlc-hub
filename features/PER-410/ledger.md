@@ -12,3 +12,5 @@ JSON:{"key": "tracker:blocks:PER-410:PER-412:PER-414", "intent": "add_blocker", 
 JSON:{"key": "tracker:blocks:PER-410:PER-413:PER-414", "intent": "add_blocker", "result": "PER-413 blocks PER-414", "at": "2026-12-18T06:16:38.360938+00:00"}
 JSON:{"key": "tracker:summary:PER-410", "intent": "add_comment", "result": "sub-issue summary", "at": "2026-12-18T06:16:38.789000+00:00"}
 JSON:{"key": "tracker:published:PER-410", "intent": "publish_subissues", "result": ["PER-411", "PER-412", "PER-413", "PER-414"], "at": "2026-12-18T06:16:38.789561+00:00"}
+JSON:{"key": "codehost:open-pr:PER-410:app", "intent": "open_pr", "result": "3", "at": "2026-12-18T06:34:13.285280+00:00"}
+JSON:{"key": "cross-repo-warning:PER-410:app:520eaee69ab72f69", "intent": "cross_repo_warning", "result": "3", "at": "2026-12-18T06:34:18.202939+00:00"}
