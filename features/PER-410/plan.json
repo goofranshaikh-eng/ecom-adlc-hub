@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "key": "PER-410",
+  "source": "llm",
+  "summary": "Adding a `sku` to catalog products and carrying it through cart, checkout, the order event and the placed order is a cross-service contract and stored-state change, so it needs an HLD and a story breakdown.",
+  "track_hint": "standard",
+  "loop": "feature_with_architecture",
+  "delivery": "delivery",
+  "pr_fix": [
+    "pr_fix_minor"
+  ],
+  "loops": [
+    "feature_with_architecture",
+    "delivery",
+    "pr_fix_minor"
+  ],
+  "steps": [
+    {
+      "node": "analyst",
+      "activity": "requirements",
+      "why": "The ticket describes behavior across several services and needs precise Given/When/Then requirements, including the empty-SKU and in-flight cases.",
+      "instructions": "Cover all four acceptance criteria. Make explicit that a missing SKU is empty, never an error, and that purchases started and events sent before the change still complete. Keep SKU editing, generation, search and admin screens out of scope.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "architect",
+      "activity": "hld",
+      "why": "The SKU crosses catalog, cart, checkout, the event on ecom.events and the order service, each with its own database, so the contracts and the backward-compatibility approach need to be designed.",
+      "instructions": "Define how the sku is added to the catalog response, the cart item, the checkout payload, the published event message and the stored order item. Ensure services remain independent (no cross-database reads) and old carts, checkouts and messages without a sku are tolerated as empty. Note the Python and Node.js service split.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "scrum_master",
+      "activity": "breakdown",
+      "why": "The work splits into separately pickable stories per service slice (catalog, cart, checkout/event, order).",
+      "instructions": "Order the stories by dependency: catalog first, then cart, checkout and the event, then order. Each story should keep the service working when the upstream SKU is absent.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "designer",
+      "activity": "lld",
+      "why": "Each story touches specific files in different services and languages, so a file-level plan is needed before coding.",
+      "instructions": "Give the file plan for models, schemas, handlers and event serialization per service. Specify default-to-empty handling on read for old stored data and old messages.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "test_architect",
+      "activity": "tests",
+      "why": "The acceptance criteria include edge cases (no SKU, in-flight purchase) that should be pinned as tests.",
+      "instructions": "Map tests 1:1 to the four acceptance criteria, including products without SKU, old-format events and carts started before the change.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "merge_pack",
+      "activity": "pack",
+      "why": "Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.",
+      "instructions": "",
+      "auto": true,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "critic",
+      "activity": "consistency_check",
+      "why": "Requirements, HLD, breakdown and stories must agree on the contract shape and field name across all services.",
+      "instructions": "Check that the `sku` field name, type and empty-value behavior are the same in every service and in the event.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "architect_gate",
+      "activity": "review",
+      "why": "Human approval of specs and this plan before Dev.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "dev",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "pre_pr_qa",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "open_pr",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "pr_review",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "merge",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    }
+  ],
+  "skipped": [
+    {
+      "node": "tpm_gate",
+      "why": "The ticket states scope, who is affected and acceptance criteria clearly, so no separate product sign-off is needed."
+    }
+  ],
+  "suggested_roles": [],
+  "suggested_loops": [],
+  "checks": [
+    {
+      "line": "N1",
+      "applies": false,
+      "why": "The ticket spans several stories and changes contracts across several services, so it is not one story inside one component with every interface unchanged.",
+      "feedback_id": ""
+    }
+  ],
+  "notes": [],
+  "created_at": "2026-12-18T05:22:00.210161+00:00",
+  "version": 1,
+  "trigger": "ticket",
+  "gate": null,
+  "feedback": [],
+  "feedback_errors": [],
+  "seen_feedback_ids": [],
+  "change_summary": "",
+  "changes": null,
+  "addressed": [],
+  "unresolved_questions": [],
+  "requires_review": true
+}

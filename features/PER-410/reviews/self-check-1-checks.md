@@ -1,0 +1,24 @@
+## Checks
+
+- **Field contract:** `sku` is a string and empty is `""` in catalog, cart, checkout, the `OrderRequested` event line and the order service. Story 3 adds null handling at the order write and read points, so the contract is the same in every service and in the event.
+- **Catalog (Story 1):** `_to_product` is the only place a `Product` is built, so lookup and search are both covered. `doc.get("sku") or ""` handles a missing key and a stored null. The two new tests run correctly through `setup_function` and the mocked collection. The three exact-body updates are planned.
+- **Cart (Story 2):**
+  - `CartLine(**line)` with the model default gives `""` for old stored lines.
+  - `add_item` reads the SKU before the sellable check and the new-line `append` carries it.
+  - The `update_item` PATCH keeps stored lines as they are.
+  - Test 3 writes straight into the `carts` dict that the fake `find_one` reads, which works with the existing setup.
+  - Existing whole-line assertions are listed for the `"sku": ""` update.
+- **Order price-key mismatch:** `_payload_lines` emits `price_minor_units`, while `orderRequestedSchema` requires `price_snapshot_minor_units`. This is real in the code shown and would block AC-3. Story 3 makes the consumer accept either key and leaves checkout's key alone.
+- **Order null identity fields:** checkout sends `shopper_id: None` and `email: None`, which become JSON `null`. The consumer's `Joi.string()` rejects `null`. Story 3 adds `.empty(null)` on both fields, so a real checkout event is accepted.
+- **Order unknown-key rejection:** Joi rejects `sku` today, so the order-before-checkout ordering in the breakdown, HLD R1 and Story 4 is consistent and correct.
+- **`.or()` and price 0:** `.or` checks presence, not truthiness, and `??` keeps a price of 0. The old-format test's `price_snapshot_minor_units: 0` case therefore passes.
+- **`fetchOrder` helper:** it patches `db.getOrdersCollection` before re-requiring `routes`, which destructures it at load. It then calls the GET layer's handler directly. Walked through, this gives the expected result. `created_at` is a `Date` in the fake store, so `toISOString` works.
+- **Order tests 1 to 4:** they use `collection.orders` and `harness.nacks`, which existing tests already use. Each maps to one story AC.
+- **Checkout mappers (Story 4):** `_checkout_lines` and `_payload_lines` both get `line.get("sku") or ""`. Each has one caller, in `checkout`, and neither signature changes. The relay publishes the payload unchanged, as the code shows.
+- **Checkout test 3:**
+  - The monkeypatched relay run stops via the `time.sleep` patch after one pass, and `mark_published` is patched.
+  - `old_row` has every key the relay reads.
+  - A pre-change `CheckoutRecord` loads with `sku == ""`.
+- **Test counts:** Stories 1 to 4 plan 2, 3, 4 and 4 tests, which matches the breakdown. AC coverage matches the breakdown table.
+- **HLD vs stories on the price key:** the HLD lists the event line key as `price_snapshot_minor_units` but says to verify the existing name. The tech stub and Story 4 use `price_minor_units`, which matches the code.
+- **Unseen test fixtures:** `_seed_cart`'s return value, the `checkouts_collection` and `outbox_collection` fakes in `test_checkout.py`, and the order router mount prefix are not in the shown files. The stories tell Dev to verify them, so I cannot raise them as items.
