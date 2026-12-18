@@ -16,3 +16,9 @@
 {"at": "2026-12-18T05:45:38.250828+00:00", "node": "test_architect", "event": "llm_ok", "model": "claude-sonnet-5-5", "in": 50560, "out": 7588, "cache_read": 40858, "cache_creation": 0, "usd": 0.181086, "ms": 37682, "ok": true, "dry_run": false, "error": null}
 {"at": "2026-12-18T05:46:23.217612+00:00", "node": "test_architect", "event": "llm_ok", "model": "claude-sonnet-5-5", "in": 51543, "out": 8634, "cache_read": 40858, "cache_creation": 0, "usd": 0.193512, "ms": 44509, "ok": true, "dry_run": false, "error": null}
 {"at": "2026-12-18T05:46:58.463248+00:00", "node": "critic", "event": "llm_ok", "model": "claude-sonnet-5-5", "in": 43825, "out": 4913, "cache_read": 0, "cache_creation": 42377, "usd": 0.242723, "ms": 33790, "ok": true, "dry_run": false, "error": null}
+{"at": "2026-12-18T06:16:42.625813+00:00", "node": "dev", "event": "cursor_run", "ok": false, "status": "error", "error": "agent exit 1", "story": "01-app", "model": null, "usage": null, "usd": null}
+{"at": "2026-12-18T06:16:42.637282+00:00", "node": "dev", "event": "no_changes", "ok": false, "error": "agent made no code changes (agent status=error: agent exit 1)"}
+{"at": "2026-12-18T06:16:44.699150+00:00", "node": "dev", "event": "cursor_run", "ok": false, "status": "error", "error": "agent exit 1", "story": "01-app", "model": null, "usage": null, "usd": null}
+{"at": "2026-12-18T06:16:44.715183+00:00", "node": "dev", "event": "no_changes", "ok": false, "error": "agent made no code changes (agent status=error: agent exit 1)"}
+{"at": "2026-12-18T06:16:46.229379+00:00", "node": "dev", "event": "cursor_run", "ok": false, "status": "error", "error": "agent exit 1", "story": "01-app", "model": null, "usage": null, "usd": null}
+{"at": "2026-12-18T06:16:46.294974+00:00", "node": "dev", "event": "no_changes", "ok": false, "error": "agent made no code changes (agent status=error: agent exit 1)"}

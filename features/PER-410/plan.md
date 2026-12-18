@@ -25,7 +25,7 @@ Adding a `sku` to catalog products and carrying it through cart, checkout, the o
 6. [x] **merge_pack (pack)** _(auto)_ — Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.
 7. [x] **critic (consistency_check)** — Requirements, HLD, breakdown and stories must agree on the contract shape and field name across all services.
    - focus: Check that the `sku` field name, type and empty-value behavior are the same in every service and in the event.
-8. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
+8. [x] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 9. [ ] **dev** _(auto)_ — Loop delivery.
 10. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
 11. [ ] **open_pr** _(auto)_ — Loop delivery.

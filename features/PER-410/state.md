@@ -1,20 +1,20 @@
 ---
 schema_version: 1
 key: PER-410
-status: waiting_architect_review
-current_node: architect_gate
+status: escalated
+current_node: dev
 track: standard
 involved_repos:
 - app
 depends_on: []
 owner: goos
-lease_until: '2026-12-20T05:36:49.685399+00:00'
-revision: 32
+lease_until: '2026-12-20T06:16:26.053090+00:00'
+revision: 70
 hub_sha: null
 ticket_hash: df5e71b819981ef5
 jira_hash: df5e71b819981ef5
-tpm_approved: false
-specs_locked: false
+tpm_approved: true
+specs_locked: true
 skills_lock:
   bmad: 1cbcfa272fe65787c06a1fa164a901f46117cca7
 stories:
@@ -22,16 +22,20 @@ stories:
 - 02-app
 - 03-app
 - 04-app
-child_ticket_keys: []
+child_ticket_keys:
+- PER-411
+- PER-412
+- PER-413
+- PER-414
 critic_iterations: 1
-dev_retries: 0
+dev_retries: 3
 pr_revision_rounds: 0
 gate_rounds: {}
 pr_ids:
   hub_plan: '4'
   hub_arch: '5'
   hub: '5'
-waiting_for: architect_review
+waiting_for: dev_failure
 pending_merge_gate: null
 tokens_in: 402762
 tokens_out: 96869
@@ -95,6 +99,27 @@ history:
 - node: architect_gate
   note: awaiting human hub PR approval
   at: '2026-12-18T05:47:06.646924+00:00'
+- node: architect_gate
+  note: approved via hub PR (reconcile)
+  at: '2026-12-18T06:16:26.030769+00:00'
+- node: architect_gate
+  note: "forge unlocked architect_review \u2192 resume"
+  at: '2026-12-18T06:16:26.053786+00:00'
+- node: dev
+  note: 'sub-issues created from the approved breakdown: PER-411, PER-412, PER-413,
+    PER-414'
+  at: '2026-12-18T06:16:38.789674+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-18T06:16:38.789732+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.app.commands.test,
+    repos.app.commands.lint'
+  at: '2026-12-18T06:16:38.789753+00:00'
+- node: dev
+  note: 'failed 01-app: agent made no code changes (agent status=error: agent exit
+    1)'
+  at: '2026-12-18T06:16:46.300042+00:00'
 ---
 
 # Feature state
