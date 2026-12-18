@@ -1,0 +1,20 @@
+I'll implement story 04-app from the story file and the repo graph context, starting by reading both.
+The story adds `sku` on checkout lines and the `OrderRequested` event. I'll read the checkout models, routes, and tests next.
+Checkout already reads cart lines in two mappers. I'll add `sku` on the model and both mappers, then update the tests that compare whole lines.
+The system Python is missing the checkout dependencies. I'll find the environment the repo uses and rerun the tests there.
+Checkout now copies each cart line's `sku` onto the stored checkout line and the `OrderRequested` event line. A missing or null SKU is stored as `""`.
+
+**Behavior**
+- `CheckoutLine` has `sku: str = ""`, so a checkout saved before this change still loads with an empty SKU (AC-4).
+- `_checkout_lines` and `_payload_lines` both set `sku` from `line.get("sku") or ""` (AC-2, AC-3). The event price key stays `price_minor_units`.
+
+**Files**
+- `checkout/models.py`
+- `checkout/routes.py`
+- `checkout/tests/test_checkout.py` — existing whole-line assertions now expect `"sku": ""`, plus `test_checkout_copies_sku_to_stored_line_and_event_line` (AC-3), `test_checkout_without_cart_sku_gives_empty_sku` (AC-2), and `test_pre_change_checkout_record_and_outbox_row_still_work` (AC-4)
+- `checkout/tests/test_distributed_checkout.py` — `test_sku_reaches_placed_order` (AC-3)
+
+**Tests**
+- `checkout/tests/test_checkout.py`: 36 passed
+- `checkout/tests/test_order_created_consumer.py`: 7 passed
+- `test_sku_reaches_placed_order` was not run. Nothing is listening on the catalog, cart, checkout, or order ports, and that file skips unless `COMPLETION_WINDOW_SECONDS` and `CART_DELETE_RETRY_DELAYS` are set.The environment search was stopped after the checkout tests had already run. Those results still stand: 36 checkout tests and 7 consumer tests passed. The end-to-end SKU test was not run because the catalog, cart, checkout, and order services are not up.
