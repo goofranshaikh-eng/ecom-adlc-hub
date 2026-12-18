@@ -1,0 +1,18 @@
+I'll implement story 03-app from the PER-410 feature file. First I'm reading the story, its code context, and the local skill notes so the changes stay inside that scope.
+The story is a consumer and read-path change for `sku`. I'll read the order service files it names and apply only those edits.
+The story names four files. I'll check existing line assertions so a stored `sku` doesn't break tests that compare whole lines.
+The order routes mount at `/orders`, so `GET /:order_id` is the read path. I'll add `sku` on the event, the stored line, and that response, including the old-event price and null handling.
+Story 03-app is implemented. An order line now keeps `sku`, and `GET /orders/:order_id` always returns it as a string.
+
+- **AC-3:** A line `sku` is stored and returned unchanged.
+- **AC-2:** A missing or null `sku` is stored and read as `""`. An order saved without `sku` still reads with `sku: ""`.
+- **AC-4:** An older event is accepted. `price_minor_units` or `price_snapshot_minor_units` is enough (the snapshot key wins when both are present), and a null `shopper_id` or `email` is treated as absent.
+
+`node --test tests/consumer.test.js` in `order/`: 17 passed, 0 failed.
+
+Files changed:
+
+- `order/consumer.js`
+- `order/models.js`
+- `order/routes.js`
+- `order/tests/consumer.test.js`
