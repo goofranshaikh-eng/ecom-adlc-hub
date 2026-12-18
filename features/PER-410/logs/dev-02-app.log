@@ -1,0 +1,22 @@
+I'll implement story 02-app from the story file and the repo's code context, then run the relevant tests.
+The story is a cart-only change: snapshot `sku` from catalog onto each line. I'll read the cart model, routes, and tests and apply only that.
+The cart model and add path are the only places that need the snapshot. I'll add `sku` there and update the tests that compare whole line bodies.
+Cart tests depend on the system Python, which already has FastAPI and pytest. I'll run them from the cart service.
+Cart lines now snapshot the catalog `sku` on the first add, and older carts that have no `sku` still load with `sku: ""`.
+
+**Behavior**
+- `CartLine` includes `sku: str = ""`, so every cart response that returns lines includes the field.
+- `POST /cart/{cart_id}/items` reads `sku` from the catalog product. A missing key, `null`, or `""` is stored as `""`. An existing line keeps its original `sku` and only its quantity changes.
+- The add-item route description notes that the SKU is snapshotted on the first add.
+
+**Acceptance criteria**
+- AC-3: a catalog SKU is stored and returned on the new line.
+- AC-2: a missing or null catalog SKU still adds the item, with `sku: ""`.
+- AC-4: a cart stored without `sku` reads back with `sku: ""` on each line.
+
+**Tests:** `12 passed` in `cart/tests`.
+
+**Files changed**
+- `cart/models.py`
+- `cart/routes.py`
+- `cart/tests/test_cart.py`

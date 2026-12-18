@@ -9,7 +9,7 @@ involved_repos:
 depends_on: []
 owner: goos
 lease_until: '2026-12-20T06:16:26.053090+00:00'
-revision: 76
+revision: 77
 hub_sha: null
 ticket_hash: df5e71b819981ef5
 jira_hash: df5e71b819981ef5
@@ -40,11 +40,11 @@ pending_merge_gate: null
 tokens_in: 402762
 tokens_out: 96869
 cost_anthropic_usd: 2.461267
-cursor_tokens_in: 19695
-cursor_tokens_out: 3815
-cursor_cache_read_tokens: 186368
+cursor_tokens_in: 47539
+cursor_tokens_out: 10757
+cursor_cache_read_tokens: 526592
 cursor_cache_write_tokens: 0
-cost_cursor_usd: 0.155464
+cost_cursor_usd: 0.422916
 history:
 - node: triage
   note: repo graph picked app
@@ -133,6 +133,9 @@ history:
 - node: dev
   note: done 01-app
   at: '2026-12-18T06:25:46.121555+00:00'
+- node: dev
+  note: done 02-app
+  at: '2026-12-18T06:27:22.977568+00:00'
 ---
 
 # Feature state
