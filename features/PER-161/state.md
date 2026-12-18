@@ -1,15 +1,15 @@
 ---
 schema_version: 1
 key: PER-161
-status: pr_reviewed
-current_node: pr_review
+status: merged
+current_node: merged
 track: quick
 involved_repos:
 - app
 depends_on: []
 owner: goos
-lease_until: '2026-11-12T07:38:34.163229+00:00'
-revision: 34
+lease_until: '2026-11-19T10:26:41.829956+00:00'
+revision: 1326
 hub_sha: null
 ticket_hash: fbde0e9071b45b1d
 jira_hash: fbde0e9071b45b1d
@@ -38,10 +38,14 @@ gate_rounds: {}
 pr_ids:
   hub_plan: '1'
   app: '1'
-waiting_for: feature_pr_human
+waiting_for: null
 tokens_in: 638044
 tokens_out: 76127
 cost_anthropic_usd: 3.055693
+cursor_tokens_in: 0
+cursor_tokens_out: 0
+cursor_cache_read_tokens: 0
+cursor_cache_write_tokens: 0
 history:
 - node: intake
   note: snapshot written
@@ -128,6 +132,38 @@ history:
 - node: pr_review
   note: awaiting feature_pr_human
   at: '2026-11-10T11:43:11.983158+00:00'
+- node: catch_up
+  note: manual commit b145c337402b50c8baaf2c1059895c64c9ec53a1
+  at: '2026-11-10T12:34:38.411839+00:00'
+- node: merge
+  note: app PR merged outside ADLC's merge step
+  at: '2026-11-17T10:26:29.341430+00:00'
+- node: merge
+  note: repo graph refreshed after merging app
+  at: '2026-11-17T10:26:41.819860+00:00'
+- node: merge
+  note: 'repo graph: app: Gortex skipped (Gortex not found. Install it (https://github.com/zzet/gortex/releases)
+    to ~/.adlc/bin/gortex or on PATH, or set ADLC_GORTEX_BIN)'
+  at: '2026-11-17T10:26:41.819882+00:00'
+- node: merge
+  note: 'repo graph: app: Gortex skipped (Gortex not found. Install it (https://github.com/zzet/gortex/releases)
+    to ~/.adlc/bin/gortex or on PATH, or set ADLC_GORTEX_BIN)'
+  at: '2026-11-17T10:26:41.819886+00:00'
+- node: merge
+  note: 'repo graph: app: Gortex skipped (Gortex not found. Install it (https://github.com/zzet/gortex/releases)
+    to ~/.adlc/bin/gortex or on PATH, or set ADLC_GORTEX_BIN)'
+  at: '2026-11-17T10:26:41.819890+00:00'
+- node: merge
+  note: 'repo graph: app: main unchanged after the merge; the next run''s refresh
+    picks it up'
+  at: '2026-11-17T10:26:41.819893+00:00'
+- node: merge
+  note: "forge unlocked feature_pr_human \u2192 resume"
+  at: '2026-11-17T10:26:41.830029+00:00'
+- node: merged
+  note: 'repo graph: app: Gortex skipped (Gortex not found. Install it (https://github.com/zzet/gortex/releases)
+    to ~/.adlc/bin/gortex or on PATH, or set ADLC_GORTEX_BIN)'
+  at: '2026-11-17T10:26:44.075882+00:00'
 ---
 
 # Feature state

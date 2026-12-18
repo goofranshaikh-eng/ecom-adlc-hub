@@ -28,6 +28,7 @@ repos:
     path_key: app
     role: app
     base: main
+    url: https://github.com/goofranshaikh-eng/ecom-microservice.git
     commands:
       test: ''
       lint: ''
