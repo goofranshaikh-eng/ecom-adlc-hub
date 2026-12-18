@@ -12,18 +12,18 @@ Adding a `sku` to catalog products and carrying it through cart, checkout, the o
 
 ## Steps
 
-1. [ ] **analyst (requirements)** — The ticket describes behavior across several services and needs precise Given/When/Then requirements, including the empty-SKU and in-flight cases.
+1. [x] **analyst (requirements)** — The ticket describes behavior across several services and needs precise Given/When/Then requirements, including the empty-SKU and in-flight cases.
    - focus: Cover all four acceptance criteria. Make explicit that a missing SKU is empty, never an error, and that purchases started and events sent before the change still complete. Keep SKU editing, generation, search and admin screens out of scope.
-2. [ ] **architect (hld)** — The SKU crosses catalog, cart, checkout, the event on ecom.events and the order service, each with its own database, so the contracts and the backward-compatibility approach need to be designed.
+2. [x] **architect (hld)** — The SKU crosses catalog, cart, checkout, the event on ecom.events and the order service, each with its own database, so the contracts and the backward-compatibility approach need to be designed.
    - focus: Define how the sku is added to the catalog response, the cart item, the checkout payload, the published event message and the stored order item. Ensure services remain independent (no cross-database reads) and old carts, checkouts and messages without a sku are tolerated as empty. Note the Python and Node.js service split.
-3. [ ] **scrum_master (breakdown)** — The work splits into separately pickable stories per service slice (catalog, cart, checkout/event, order).
+3. [x] **scrum_master (breakdown)** — The work splits into separately pickable stories per service slice (catalog, cart, checkout/event, order).
    - focus: Order the stories by dependency: catalog first, then cart, checkout and the event, then order. Each story should keep the service working when the upstream SKU is absent.
-4. [ ] **designer (lld)** — Each story touches specific files in different services and languages, so a file-level plan is needed before coding.
+4. [x] **designer (lld)** — Each story touches specific files in different services and languages, so a file-level plan is needed before coding.
    - focus: Give the file plan for models, schemas, handlers and event serialization per service. Specify default-to-empty handling on read for old stored data and old messages.
-5. [ ] **test_architect (tests)** — The acceptance criteria include edge cases (no SKU, in-flight purchase) that should be pinned as tests.
+5. [x] **test_architect (tests)** — The acceptance criteria include edge cases (no SKU, in-flight purchase) that should be pinned as tests.
    - focus: Map tests 1:1 to the four acceptance criteria, including products without SKU, old-format events and carts started before the change.
-6. [ ] **merge_pack (pack)** _(auto)_ — Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.
-7. [ ] **critic (consistency_check)** — Requirements, HLD, breakdown and stories must agree on the contract shape and field name across all services.
+6. [x] **merge_pack (pack)** _(auto)_ — Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.
+7. [x] **critic (consistency_check)** — Requirements, HLD, breakdown and stories must agree on the contract shape and field name across all services.
    - focus: Check that the `sku` field name, type and empty-value behavior are the same in every service and in the event.
 8. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 9. [ ] **dev** _(auto)_ — Loop delivery.
